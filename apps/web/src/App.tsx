@@ -1,0 +1,19 @@
+import { Routes, Route } from "react-router-dom";
+import { Lobby } from "./pages/Lobby";
+// import { Room } from "./pages/Room";
+import { NotFound } from "./pages/NotFound";
+import { Room } from "./pages/Room";
+
+function App() {
+  return (
+    <div className="min-h-screen bg-background">
+      <Routes>
+        <Route path="/" element={<Lobby />} />
+        <Route path="/room/:roomId" element={<Room />} />
+        <Route path="*" element={<NotFound />} />
+      </Routes>
+    </div>
+  );
+}
+
+export default App;

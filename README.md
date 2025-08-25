@@ -1,81 +1,183 @@
-# Twilio Video Quickstart for JavaScript
+# Twilio Video App
 
-[![OS X/Linus Build Status](https://secure.travis-ci.org/twilio/video-quickstart-js.png?branch=master)](http://travis-ci.org/twilio/video-quickstart-js) [![Windows Build status](https://ci.appveyor.com/api/projects/status/3u69uy9c0lsap3dr?svg=true)](https://ci.appveyor.com/project/markandrus/video-quickstart-js)
+A production-ready full-stack Twilio Programmable Video application built with React, TypeScript, and Node.js.
 
-_For Twilio Video 1.x Quickstart, go [here](https://github.com/twilio/video-quickstart-js/tree/1.x)._
+## Features
 
-## Overview
+- 🎥 **Video Conferencing**: High-quality video calls with multiple participants
+- 🎤 **Audio Controls**: Mute/unmute with real-time audio indicators
+- 📹 **Video Controls**: Camera on/off with fallback avatars
+- 🖥️ **Screen Sharing**: Share your screen with other participants
+- 💬 **Real-time Chat**: Text messaging via Twilio DataTracks
+- ✋ **Hand Raising**: Virtual hand raising for better meeting management
+- 👥 **Participant Management**: See who's in the room with status indicators
+- 🔧 **Settings**: Device selection and preferences
+- ⌨️ **Keyboard Shortcuts**: Quick controls (M=mute, V=video, S=screen share, C=chat)
+- 📱 **Responsive Design**: Works on desktop and mobile devices
 
-This application should give you a ready-made starting point for writing your
-own video apps with Twilio Video.
+## Architecture
 
-![screenshot of chat app](quickstart/public/quickstart.png)
+This is a monorepo with the following structure:
 
-## Setup Requirements
-
-Before we begin, we need to collect all the config values we need to run the application:
-
-- Account SID: Your primary Twilio account identifier - find this [in the console here](https://www.twilio.com/console).
-- API Key SID: Used to authenticate - [generate one here](https://www.twilio.com/console/runtime/api-keys).
-- API Key Secret: Used to authenticate - [just like the above, you'll get one here](https://www.twilio.com/console/runtime/api-keys).
-
-### A Note on API Keys
-
-When you generate an API key pair at the URLs above, your API Key Secret will only
-be shown once - make sure to save this in a secure location,
-or possibly your `~/.bash_profile`.
-
-## Setting Up The Application
-
-Create a configuration file for your application:
-
-```bash
-cp .env.template .env
+```
+├── apps/
+│   ├── web/          # React + TypeScript + Vite frontend
+│   └── server/       # Node.js + TypeScript + Express backend
+├── packages/
+│   ├── ui/           # Shared UI components
+│   └── config/       # Shared configuration (ESLint, Prettier, TypeScript)
+└── package.json      # Root workspace configuration
 ```
 
-Edit `.env` with the configuration parameters we gathered from above.
+## Tech Stack
 
-Next, we need to install our dependencies from npm:
+### Frontend (`apps/web`)
+- **React 18** with TypeScript
+- **Vite** for fast development and building
+- **Tailwind CSS** for styling
+- **Zustand** for state management
+- **React Router** for navigation
+- **Twilio Video SDK** for video functionality
+- **React Hot Toast** for notifications
+
+### Backend (`apps/server`)
+- **Node.js** with TypeScript
+- **Express** web framework
+- **Twilio REST API** for access token generation
+- **Zod** for input validation
+- **Pino** for logging
+- **Helmet** and **CORS** for security
+
+### Shared Packages
+- **`@twilio-video-app/ui`**: Reusable UI components
+- **`@twilio-video-app/config`**: Shared tooling configuration
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js 18+ and npm
+- Twilio account with Video API enabled
+
+### 1. Clone and Install
 
 ```bash
+git clone <your-repo>
+cd twilio-video-app
 npm install
 ```
 
-## Running The Application
+### 2. Environment Setup
 
-Now we should be all set! Run the application:
-
-```bash
-npm start
+#### Backend Configuration (`apps/server/.env`)
+```env
+TWILIO_ACCOUNT_SID=your_account_sid
+TWILIO_API_KEY_SID=your_api_key_sid
+TWILIO_API_KEY_SECRET=your_api_key_secret
+PORT=4000
+NODE_ENV=development
 ```
 
-Your application should now be running at [http://localhost:3000](http://localhost:3000). You will
-be prompted to test and choose your microphone and camera. On desktop browsers, your choices will
-be saved. _On mobile browsers, you will be asked to test and choose your microphone and camera every
-time you load the application in order to make sure they are not reserved by another application_.
-
-After choosing your input devices, you will be prompted to enter your Room name and user name, following
-which you will join the Room. Now, all you have to do is open another tab and join the same Room in order
-to see and hear yourself on both tabs!
-
-[joinroom.js](quickstart/src/joinroom.js) demonstrates how to use the SDK APIs to build a multi-party
-video sesssion. You can start building your own application by incorporating this code into your own
-application, and build your user interface around it.
-
-## Running On Multiple Devices
-
-You can use [ngrok](https://ngrok.com/) to try your application
-on different devices by creating a secure tunnel to your application server:
-
-```bash
-ngrok http 3000
+#### Frontend Configuration (`apps/web/.env`)
+```env
+VITE_API_BASE=http://localhost:4000
 ```
 
-You will get a URL of the form `https://a1b2c3d4.ngrok.io` which can be loaded on a browser from a device
-different than the one where your application server is running.
+### 3. Get Twilio Credentials
 
-## Examples
+1. Go to [Twilio Console](https://console.twilio.com/)
+2. Get your **Account SID** from the dashboard
+3. Create an **API Key** in Settings > API Keys
+4. Copy the **API Key SID** and **API Key Secret**
 
-The project contains some use-case examples for the Twilio Video JS SDK. After running the application
-by following the instructions above, go to [http://localhost:3000/examples](http://localhost:3000/examples)
-to try them out.
+### 4. Run the Application
+
+```bash
+# Start both frontend and backend
+npm run dev
+
+# Or run individually:
+npm run dev:server  # Backend only
+npm run dev:web     # Frontend only
+```
+
+The application will be available at:
+- **Frontend**: http://localhost:5173
+- **Backend**: http://localhost:4000
+
+## Available Scripts
+
+```bash
+# Development
+npm run dev          # Start both apps in development mode
+npm run dev:server   # Start backend only
+npm run dev:web      # Start frontend only
+
+# Building
+npm run build        # Build all apps
+npm run build:server # Build backend only
+npm run build:web    # Build frontend only
+
+# Code Quality
+npm run lint         # Lint all packages
+npm run format       # Format code with Prettier
+npm run type-check   # TypeScript type checking
+
+# Testing
+npm test             # Run all tests
+```
+
+## Usage
+
+1. **Join a Room**: Enter your name and room name on the lobby page
+2. **Camera/Mic Setup**: Preview and test your devices before joining
+3. **In-Room Controls**:
+   - Toggle mute/unmute (M key)
+   - Toggle video on/off (V key)
+   - Start/stop screen sharing (S key)
+   - Open/close chat (C key)
+   - Raise/lower hand
+   - Leave room (Escape key)
+
+## Keyboard Shortcuts
+
+- **M**: Toggle mute/unmute
+- **V**: Toggle video on/off
+- **S**: Toggle screen sharing
+- **C**: Toggle chat panel
+- **Escape**: Leave room
+
+## Project Structure
+
+```
+apps/web/src/
+├── components/       # React components
+├── pages/           # Route components (Lobby, Room)
+├── lib/             # Utilities (Twilio, media, formatting)
+├── state/           # Zustand stores
+└── styles/          # Global styles
+
+apps/server/src/
+├── routes/          # API routes
+├── types/           # TypeScript types
+├── env.ts           # Environment validation
+├── logger.ts        # Logging setup
+└── index.ts         # Server entry point
+
+packages/ui/src/
+├── components/      # Reusable UI components
+├── hooks/           # Custom React hooks
+└── styles/          # Shared styles
+```
+
+## Contributing
+
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Run tests and linting
+5. Submit a pull request
+
+## License
+
+MIT License - see LICENSE file for details

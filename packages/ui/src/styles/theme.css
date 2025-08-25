@@ -1,0 +1,116 @@
+:root {
+  /* Color palette - will be updated based on provided image */
+  --color-primary: 220 100% 50%;
+  --color-primary-foreground: 0 0% 100%;
+  --color-secondary: 220 14% 96%;
+  --color-secondary-foreground: 220 9% 46%;
+  --color-accent: 220 14% 96%;
+  --color-accent-foreground: 220 9% 15%;
+  --color-muted: 220 14% 96%;
+  --color-muted-foreground: 220 9% 46%;
+  --color-destructive: 0 84% 60%;
+  --color-destructive-foreground: 0 0% 98%;
+  --color-success: 142 76% 36%;
+  --color-success-foreground: 0 0% 98%;
+  --color-warning: 38 92% 50%;
+  --color-warning-foreground: 0 0% 98%;
+  --color-border: 220 13% 91%;
+  --color-input: 220 13% 91%;
+  --color-ring: 220 100% 50%;
+  --color-background: 0 0% 100%;
+  --color-foreground: 220 9% 15%;
+  --color-card: 0 0% 100%;
+  --color-card-foreground: 220 9% 15%;
+  --color-popover: 0 0% 100%;
+  --color-popover-foreground: 220 9% 15%;
+
+  /* Surface colors for video tiles and panels */
+  --color-surface: 220 14% 96%;
+  --color-surface-dark: 220 9% 15%;
+  --color-surface-darker: 220 13% 9%;
+
+  /* Video specific colors */
+  --color-video-bg: 220 13% 9%;
+  --color-dominant-speaker: 142 76% 36%;
+  --color-connection-good: 142 76% 36%;
+  --color-connection-poor: 38 92% 50%;
+  --color-connection-bad: 0 84% 60%;
+
+  /* Spacing and sizing */
+  --radius: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+
+  /* Typography */
+  --font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.dark {
+  --color-background: 220 13% 9%;
+  --color-foreground: 0 0% 98%;
+  --color-card: 220 13% 9%;
+  --color-card-foreground: 0 0% 98%;
+  --color-popover: 220 13% 9%;
+  --color-popover-foreground: 0 0% 98%;
+  --color-primary: 220 100% 50%;
+  --color-primary-foreground: 0 0% 100%;
+  --color-secondary: 220 13% 15%;
+  --color-secondary-foreground: 0 0% 98%;
+  --color-muted: 220 13% 15%;
+  --color-muted-foreground: 220 9% 63%;
+  --color-accent: 220 13% 15%;
+  --color-accent-foreground: 0 0% 98%;
+  --color-border: 220 13% 15%;
+  --color-input: 220 13% 15%;
+}
+
+* {
+  border-color: hsl(var(--color-border));
+}
+
+body {
+  background-color: hsl(var(--color-background));
+  color: hsl(var(--color-foreground));
+  font-family: var(--font-family);
+}
+
+/* Custom animations */
+@keyframes pulse-ring {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.1);
+    opacity: 0;
+  }
+}
+
+.dominant-speaker-ring {
+  position: relative;
+}
+
+.dominant-speaker-ring::before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border: 2px solid hsl(var(--color-dominant-speaker));
+  border-radius: inherit;
+  animation: pulse-ring 2s infinite;
+  pointer-events: none;
+}
+
+/* Network quality indicators */
+.network-quality-0 { color: hsl(var(--color-connection-bad)); }
+.network-quality-1 { color: hsl(var(--color-connection-bad)); }
+.network-quality-2 { color: hsl(var(--color-connection-poor)); }
+.network-quality-3 { color: hsl(var(--color-connection-poor)); }
+.network-quality-4 { color: hsl(var(--color-connection-good)); }
+.network-quality-5 { color: hsl(var(--color-connection-good)); }
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .dominant-speaker-ring::before {
+    animation: none;
+  }
+}
